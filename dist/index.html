@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company story | FileSure</title>
+<meta name="description" content="Explore Tarangini Packaging’s financial performance, business milestones and filings by financial year. A fictional case study.">
+<link rel="icon" href="./brand.svg"><link rel="preload" as="font" href="./inter.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css"><script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#overview"><img src="./brand.svg" width="32" height="36" alt="">FileSure</a>
+<nav aria-label="Report sections">
+<a href="#overview" aria-current="location">Overview</a><a href="#timeline">Timeline</a><a href="#notes">Data notes <span id="count" hidden></span></a>
+</nav>
+<button class="action" id="export" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Export report</button>
+</div></header>
+<main id="overview" class="wrap">
+<div role="status" id="status" class="panel">Loading filings…</div>
+<noscript>Please enable JavaScript to view the filings.</noscript>
+<div hidden id="report">
+<section class="hero" aria-labelledby="company">
+<div><h1 id="company"></h1>
+<div id="meta"></div>
+<p id="intro"></p></div>
+</section>
+<div class="panels">
+<section class="panel performance">
+<div class="head"><h2>Financial performance</h2>
+<div class="controls">
+<label class="select"><select id="unit" aria-label="Display unit"><option value="10000000">₹ Crore</option><option value="100000">₹ Lakh</option></select></label>
+<div class="switch"><button title="Chart view" aria-label="Chart view" id="graph" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h17M9 15v-4m5 4V5m5 10V8"/></svg></button><button title="Table view" aria-label="Table view" id="table" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/></svg></button></div>
+</div></div>
+<div id="visual">
+<div class="legend"><span><i class="bar-key"></i>Revenue <small>(left)</small></span><span><i class="line-key"></i>Profit <small>(right)</small></span></div>
+<div class="plot-wrap"><div class="scroll"><div id="plot"></div></div><div id="tooltip" hidden></div></div>
+</div>
+<div id="numbers" class="scroll" hidden></div>
+<div id="caution"></div>
+</section>
+<section class="panel milestones"><h2>Key milestones</h2><ol id="events"></ol>
+<a href="#timeline" class="view">View full timeline</a></section>
+</div>
+<section id="timeline" class="panel">
+<div class="head"><h2>Company timeline</h2>
+<label class="select"><select id="sort" aria-label="Year order"><option value="old">Oldest first</option><option value="new">Newest first</option></select></label></div>
+<p class="hint">Each financial year runs from April to March. Expand a year to see its filings.</p>
+<div id="years"></div>
+</section>
+<section id="notes" class="panel">
+<div class="head"><h2>Data notes</h2><a href="./filings.json" download="filings.json" class="source">Source JSON</a></div>
+<p id="explain" class="hint"></p><div id="issues"></div>
+</section>
+<footer>FileSure <span>Fictional company and figures for demonstration.</span></footer>
+</div>
+</main>
+<dialog id="exports" aria-labelledby="export-title"><div class="head"><h2 id="export-title">Export report</h2><button id="close" aria-label="Close">×</button></div>
+<button id="print">Print or save as PDF<small>Full report with expanded filings and data notes</small></button>
+<button id="csv">Download financials as CSV<small>Annual revenue and profit in rupees, with filing IDs</small></button>
+</dialog>
+</body></html>
